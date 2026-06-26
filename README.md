@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 
 ## Perbaikan NPM ETIMEDOUT
 
@@ -181,3 +182,6 @@ Versi `2.0.7` menambahkan perbaikan berikut:
 - Path frontend dan uploads menggunakan lokasi absolut project sehingga lebih stabil saat dijalankan dari Windows, terminal, atau npm script.
 
 Dokumentasi lengkap: `docs/REVISI_AKHIR_UPLOAD_PASSWORD_KATEGORI.md`.
+=======
+# smartlelangfiks_joki
+>>>>>>> 5cd17bd11f8e6bef969f456b279d4c30ef4de21d
