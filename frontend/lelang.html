@@ -1,0 +1,80 @@
+<!doctype html>
+<!-- Dokumen HTML menggunakan bahasa Indonesia untuk aksesibilitas dan konteks lokal. -->
+<html lang="id">
+<head>
+  <!-- Charset UTF-8 menjaga karakter rupiah dan bahasa Indonesia tampil benar. -->
+  <meta charset="utf-8" />
+  <!-- Viewport responsif agar UI rapi di laptop maupun ponsel. -->
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <!-- Judul halaman browser. -->
+  <title>E-SmartLelang | Pasar Lelang</title>
+  <!-- Deskripsi halaman untuk konteks SEO dan preview browser. -->
+  <meta name="description" content="Platform lelang hasil pertanian dengan UI terpisah per halaman." />
+  <!-- Stylesheet utama yang dipakai seluruh halaman frontend. -->
+  <link rel="stylesheet" href="./styles.css?v=20260624-r9" />
+</head>
+<!-- Atribut data-page dipakai JavaScript untuk menjalankan fungsi spesifik halaman. -->
+<body data-page="lelang" data-required-role="pembeli,petani,admin" class="auth-pending">
+  <!-- Pembungkus halaman agar lebar konten konsisten. -->
+  <div class="page-shell">
+    
+<!-- Header utama: menyimpan brand, navigasi utama, dan status sesi pengguna tanpa menampilkan role di header. -->
+<header class="topbar">
+  <!-- Brand aplikasi: kembali ke halaman beranda. -->
+  <a class="brand" href="./index.html" aria-label="Beranda E-SmartLelang">
+    <!-- Ikon teks brand agar tampilan tetap ringan tanpa dependensi gambar. -->
+    <span class="brand-mark">ES</span>
+    <!-- Nama dan subjudul brand aplikasi. -->
+    <span class="brand-text"><strong>E-SmartLelang</strong><small>Pasar Lelang Pertanian</small></span>
+  </a>
+  <!-- Navigasi utama dibuat netral agar role tidak ditampilkan di header. -->
+  <nav class="nav-links" aria-label="Navigasi halaman">
+    <a href="./index.html" data-nav="home">Beranda</a>
+    <a href="./lelang.html" data-nav="lelang">Lelang</a>
+    <a id="workspaceLink" href="./login.html" data-nav="workspace">Workspace</a>
+    <a href="./transaksi.html" data-nav="transaksi">Transaksi</a>
+    <a href="./pengiriman.html" data-nav="pengiriman">Pengiriman</a>
+    <a href="./pengaturan.html" data-nav="pengaturan">Pengaturan</a>
+  </nav>
+  <!-- Area aksi sesi hanya menampilkan nama akun, tombol masuk, dan tombol keluar. -->
+  <div class="session-box">
+    <span id="sessionName" class="session-name">Belum login</span>
+    <a id="loginLink" class="btn btn-soft btn-small" href="./login.html">Masuk</a>
+    <button id="logoutBtn" class="btn btn-danger btn-small" type="button" hidden>Keluar</button>
+  </div>
+</header>
+
+    <!-- Konten utama halaman. -->
+    <main>
+      <!-- Header marketplace: halaman khusus untuk eksplorasi lelang aktif. -->
+      <section class="page-hero role-lelang">
+        <span class="eyebrow">Pasar Lelang</span>
+        <h1>Komoditas Pilihan Siap Ditawar</h1>
+        <p>Bandingkan kualitas, lihat harga terakhir, lalu ajukan penawaran terbaik secara langsung.</p>
+      </section>
+      <!-- Filter lelang: membantu pembeli mencari komoditas tertentu. -->
+      <section class="filter-card">
+        <input id="searchKeyword" type="search" placeholder="Cari produk, mis. cabai, beras, kentang" />
+        <select id="filterCategory"><option value="">Semua kategori</option><option value="Sayur">Sayur</option><option value="Buah">Buah</option></select>
+        <select id="filterStatus"><option value="">Semua status</option><option value="open">Open</option><option value="closed">Closed</option><option value="cancelled">Cancelled</option></select>
+        <button id="applyFilterBtn" class="btn btn-primary" type="button">Terapkan Filter</button>
+      </section>
+      <!-- Daftar kartu lelang akan dirender oleh JavaScript. -->
+      <section class="section"><div id="auctionList" class="auction-grid"></div></section>
+      <!-- Dialog live: digunakan untuk melihat bid dan event websocket. -->
+      <dialog id="liveDialog" class="live-dialog"><div id="liveDialogContent"></div></dialog>
+    </main>
+    
+<!-- Footer ringan agar setiap halaman memiliki penutup yang konsisten. -->
+<footer class="footer">
+  <span>E-SmartLelang</span>
+  <span>Transparan • Real-Time • Terpercaya</span>
+</footer>
+<!-- Toast container: digunakan JavaScript untuk menampilkan pesan sukses atau error. -->
+<div id="toastWrap" class="toast-wrap" aria-live="polite"></div>
+<!-- File JavaScript global yang menghubungkan UI dengan API backend. -->
+<script src="./app.js?v=20260624-r9"></script>
+
+  </div>
+</body>
+</html>

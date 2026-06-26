@@ -1,0 +1,122 @@
+<!doctype html>
+<!-- Dokumen HTML menggunakan bahasa Indonesia untuk aksesibilitas dan konteks lokal. -->
+<html lang="id">
+<head>
+  <!-- Charset UTF-8 menjaga karakter rupiah dan bahasa Indonesia tampil benar. -->
+  <meta charset="utf-8" />
+  <!-- Viewport responsif agar UI rapi di laptop maupun ponsel. -->
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <!-- Judul halaman browser. -->
+  <title>E-SmartLelang | Penjual</title>
+  <!-- Deskripsi halaman untuk konteks SEO dan preview browser. -->
+  <meta name="description" content="Platform lelang hasil pertanian dengan UI terpisah per halaman." />
+  <!-- Stylesheet utama yang dipakai seluruh halaman frontend. -->
+  <link rel="stylesheet" href="./styles.css?v=20260624-r9" />
+</head>
+<!-- Atribut data-page dipakai JavaScript untuk menjalankan fungsi spesifik halaman. -->
+<body data-page="petani" data-required-role="petani" class="auth-pending">
+  <!-- Pembungkus halaman agar lebar konten konsisten. -->
+  <div class="page-shell">
+    
+<!-- Header utama: menyimpan brand, navigasi utama, dan status sesi pengguna tanpa menampilkan role di header. -->
+<header class="topbar">
+  <!-- Brand aplikasi: kembali ke halaman beranda. -->
+  <a class="brand" href="./index.html" aria-label="Beranda E-SmartLelang">
+    <!-- Ikon teks brand agar tampilan tetap ringan tanpa dependensi gambar. -->
+    <span class="brand-mark">ES</span>
+    <!-- Nama dan subjudul brand aplikasi. -->
+    <span class="brand-text"><strong>E-SmartLelang</strong><small>Pasar Lelang Pertanian</small></span>
+  </a>
+  <!-- Navigasi utama dibuat netral agar role tidak ditampilkan di header. -->
+  <nav class="nav-links" aria-label="Navigasi halaman">
+    <a href="./index.html" data-nav="home">Beranda</a>
+    <a href="./lelang.html" data-nav="lelang">Lelang</a>
+    <a id="workspaceLink" href="./login.html" data-nav="workspace">Workspace</a>
+    <a href="./transaksi.html" data-nav="transaksi">Transaksi</a>
+    <a href="./pengiriman.html" data-nav="pengiriman">Pengiriman</a>
+    <a href="./pengaturan.html" data-nav="pengaturan">Pengaturan</a>
+  </nav>
+  <!-- Area aksi sesi hanya menampilkan nama akun, tombol masuk, dan tombol keluar. -->
+  <div class="session-box">
+    <span id="sessionName" class="session-name">Belum login</span>
+    <a id="loginLink" class="btn btn-soft btn-small" href="./login.html">Masuk</a>
+    <button id="logoutBtn" class="btn btn-danger btn-small" type="button" hidden>Keluar</button>
+  </div>
+</header>
+
+    <!-- Konten utama halaman. -->
+    <main>
+      <!-- Header halaman penjual: memberi konteks khusus untuk akun penjual. -->
+      <section class="page-hero role-petani">
+        <span class="eyebrow">Area Penjual</span>
+        <h1>Kelola Produk dan Lelang</h1>
+        <p>Atur komoditas, harga pembuka, jadwal lelang, dan pantau hasil penjualan dengan lebih praktis.</p>
+      </section>
+      <!-- Grid dua kolom: form produk di kiri dan ringkasan penjual di kanan. -->
+      <section class="two-column">
+        <article class="panel wide-panel">
+          <div class="panel-head"><h2>Publikasikan Lelang Baru</h2><p>Masukkan detail komoditas, berat minimal 1 kg, lalu tentukan harga pembuka sendiri atau gunakan saran pasar.</p></div>
+          <form id="farmerAuctionForm" class="form-grid">
+            <label>Nama Produk<input id="title" required minlength="3" value="Kentang Granola Grade A" /></label>
+            <fieldset class="category-fieldset">
+              <legend>Kategori</legend>
+              <div class="category-radio-group" role="radiogroup" aria-label="Kategori produk">
+                <label class="category-radio"><input type="radio" name="category" value="Sayur" checked required /><span>Sayur</span></label>
+                <label class="category-radio"><input type="radio" name="category" value="Buah" required /><span>Buah</span></label>
+              </div>
+            </fieldset>
+            <label>Grade<select id="quality_grade"><option value="Premium">Premium</option><option value="A" selected>Grade A</option><option value="B">Grade B</option><option value="C">Grade C</option></select></label>
+            <label>Jumlah<input id="quantity" type="number" min="1" step="0.01" required value="200" /></label>
+            <label>Satuan<input id="unit" required value="kg" /></label>
+            <label>Lokasi Panen<input id="harvest_location" value="Sidrap, Sulawesi Selatan" /></label>
+            <label>Tanggal Panen<input id="harvest_date" type="date" /></label>
+            <label>Harga Pembuka<input id="base_price" type="number" min="1" step="1" inputmode="numeric" required value="1800000" /></label>
+            <label>Minimal Kenaikan Bid<input id="min_bid_increment" type="number" min="1000" step="1000" required value="50000" /></label>
+            <label>Durasi Lelang<select id="durationDays"><option value="1">1 hari</option><option value="3">3 hari</option><option value="7" selected>7 hari</option><option value="14">14 hari</option></select></label>
+            <div class="span-2 product-image-upload">
+              <label for="auctionImage">Gambar Produk <small>Wajib, JPG/PNG/WEBP maksimal 8 MB</small></label>
+              <input id="auctionImage" type="file" accept="image/png,image/jpeg,image/webp" required />
+              <div id="auctionImagePreview" class="product-image-preview" hidden>
+                <img id="auctionImagePreviewImg" alt="Pratinjau gambar produk" />
+                <div><strong id="auctionImageName">Belum ada gambar</strong><span id="auctionImageStatus">Gambar akan diunggah saat lelang dipublikasikan.</span></div>
+              </div>
+            </div>
+            <label class="span-2">Deskripsi<textarea id="description" rows="4">Produk segar hasil panen penjual lokal, sudah disortir dan siap distribusi.</textarea></label>
+            <div class="ai-box span-2">
+              <div>
+                <span class="eyebrow">Saran Harga Pasar</span>
+                <strong id="aiPriceValue">Belum tersedia</strong>
+                <p id="aiPriceNote">Saran harga hanya menjadi acuan. Harga pembuka akhir tetap ditentukan oleh penjual.</p>
+              </div>
+              <div class="price-advice-actions">
+                <button id="recommendPriceBtn" class="btn btn-soft" type="button">Hitung Harga</button>
+                <div id="priceChoiceActions" class="price-choice-actions" hidden>
+                  <button id="useAiPriceBtn" class="btn btn-light" type="button" disabled>Gunakan Saran</button>
+                  <button id="useOriginalPriceBtn" class="btn btn-light" type="button" disabled>Gunakan Harga Awal</button>
+                </div>
+              </div>
+            </div>
+            <button class="btn btn-primary span-2" type="submit">Publikasikan Lelang</button>
+          </form>
+        </article>
+        <aside class="panel compact-panel"><h2>Ringkasan Penjual</h2><div class="mini-stat"><strong id="farmerAuctionTotal">0</strong><span>Lelang Saya</span></div><div class="mini-stat"><strong id="farmerOpenTotal">0</strong><span>Masih Aktif</span></div><p class="muted">Gunakan tombol tutup lelang pada kartu produk untuk memilih pemenang otomatis.</p></aside>
+      </section>
+      <!-- Daftar lelang penjual: dipisah dari marketplace pembeli. -->
+      <section class="section"><div class="section-title"><h2>Lelang Milik Saya</h2><p>Pantau status, harga tertinggi, dan hasil penjualan produk Anda.</p></div><div id="farmerAuctionList" class="auction-grid"></div></section>
+      <!-- Dialog live: digunakan admin/penjual untuk melihat detail real-time lelang. -->
+      <dialog id="liveDialog" class="live-dialog"><div id="liveDialogContent"></div></dialog>
+    </main>
+    
+<!-- Footer ringan agar setiap halaman memiliki penutup yang konsisten. -->
+<footer class="footer">
+  <span>E-SmartLelang</span>
+  <span>Transparan • Real-Time • Terpercaya</span>
+</footer>
+<!-- Toast container: digunakan JavaScript untuk menampilkan pesan sukses atau error. -->
+<div id="toastWrap" class="toast-wrap" aria-live="polite"></div>
+<!-- File JavaScript global yang menghubungkan UI dengan API backend. -->
+<script src="./app.js?v=20260624-r9"></script>
+
+  </div>
+</body>
+</html>

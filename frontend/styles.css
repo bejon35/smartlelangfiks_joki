@@ -1,0 +1,1284 @@
+
+/* Variabel desain global agar warna dan radius mudah diubah. */
+:root { /* Membuka kumpulan custom property CSS. */
+  --bg: #f4f7ef; /* Warna latar utama aplikasi. */
+  --surface: #ffffff; /* Warna dasar kartu dan panel. */
+  --surface-soft: #f8fbf5; /* Warna lembut untuk elemen sekunder. */
+  --text: #102015; /* Warna teks utama. */
+  --muted: #6d7b70; /* Warna teks penjelas. */
+  --line: #dbe7d6; /* Warna border lembut. */
+  --primary: #0a6b3f; /* Warna aksi utama. */
+  --primary-dark: #064a2d; /* Warna utama versi gelap. */
+  --danger: #ba2f2f; /* Warna aksi berbahaya. */
+  --warning: #c47a00; /* Warna status peringatan. */
+  --shadow: 0 24px 70px rgba(12, 45, 23, 0.12); /* Bayangan kartu utama. */
+  --radius: 28px; /* Radius besar untuk kartu modern. */
+  --radius-sm: 16px; /* Radius kecil untuk input dan tombol. */
+  --admin-accent: #f2b705; /* Warna penanda admin: kuning. */
+  --admin-soft: #fff7d6; /* Warna lembut admin. */
+  --admin-dark: #725000; /* Warna teks admin. */
+  --penjual-accent: #0a8f55; /* Warna penanda penjual: hijau. */
+  --penjual-soft: #eaf8ee; /* Warna lembut penjual. */
+  --penjual-dark: #064a2d; /* Warna teks penjual. */
+  --pembeli-accent: #1f76d2; /* Warna penanda pembeli: biru. */
+  --pembeli-soft: #eaf3ff; /* Warna lembut pembeli. */
+  --pembeli-dark: #0d3d78; /* Warna teks pembeli. */
+} /* Menutup custom property CSS. */
+
+/* Reset dasar agar layout konsisten di browser. */
+* { box-sizing: border-box; } /* Memastikan padding tidak menambah lebar elemen. */
+html { scroll-behavior: smooth; } /* Mengaktifkan scroll halus untuk anchor. */
+body { margin: 0; font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; color: var(--text); background: radial-gradient(circle at 12% 10%, rgba(16, 121, 73, 0.14), transparent 28rem), linear-gradient(180deg, #fbfff7 0%, var(--bg) 100%); } /* Mengatur tipografi dan latar halaman. */
+body.auth-pending main { visibility: hidden; } /* Menyembunyikan konten protected sampai token dan role selesai dicek. */
+[hidden] { display: none !important; } /* Memastikan tombol Masuk atau Keluar yang tidak aktif benar-benar tersembunyi meskipun memiliki class .btn. */
+a { color: inherit; text-decoration: none; } /* Menghapus underline link bawaan. */
+button, input, select, textarea { font: inherit; } /* Menyamakan font form dengan body. */
+button { border: 0; cursor: pointer; } /* Menghapus border tombol dan memberi cursor pointer. */
+input, select, textarea { width: 100%; border: 1px solid var(--line); border-radius: var(--radius-sm); padding: 13px 14px; background: #fff; color: var(--text); outline: none; } /* Mengatur field input agar seragam. */
+input:focus, select:focus, textarea:focus { border-color: rgba(10, 107, 63, 0.55); box-shadow: 0 0 0 4px rgba(10, 107, 63, 0.09); } /* Memberi fokus visual saat form aktif. */
+label { display: grid; gap: 8px; font-weight: 800; color: #1f3326; } /* Membuat label dan input tersusun vertikal. */
+
+/* Pembungkus utama halaman. */
+.page-shell { width: min(1180px, calc(100% - 32px)); margin: 0 auto; } /* Membatasi lebar konten agar nyaman dibaca. */
+.topbar { position: sticky; top: 14px; z-index: 20; display: flex; align-items: center; justify-content: space-between; gap: 16px; margin: 14px 0 24px; padding: 12px; border: 1px solid rgba(255,255,255,0.78); border-radius: 999px; background: rgba(255,255,255,0.86); box-shadow: var(--shadow); backdrop-filter: blur(18px); } /* Membuat header menempel dan bergaya glassmorphism. */
+.brand { display: flex; align-items: center; gap: 12px; min-width: max-content; } /* Mengatur brand sejajar horizontal. */
+.brand-mark { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 15px; color: #fff; font-weight: 900; background: linear-gradient(135deg, var(--primary), #74b34d); } /* Membuat ikon brand berbentuk kotak hijau. */
+.brand-text { display: grid; line-height: 1.1; } /* Menumpuk nama dan subjudul brand. */
+.brand-text small { color: var(--muted); font-weight: 700; } /* Mengatur teks kecil brand. */
+.nav-links { display: flex; align-items: center; justify-content: center; gap: 6px; flex-wrap: wrap; } /* Membuat menu navigasi fleksibel. */
+.nav-links a { padding: 10px 12px; border-radius: 999px; color: #35483a; font-weight: 800; } /* Membuat link navigasi seperti pill. */
+.nav-links a:hover, .nav-links a.active { background: #eaf4e6; color: var(--primary-dark); } /* Memberi status hover dan aktif pada navigasi. */
+.session-box { display: flex; align-items: center; gap: 8px; min-width: max-content; } /* Mengatur area sesi pengguna. */
+.session-name { max-width: 170px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--muted); font-weight: 800; } /* Memotong nama pengguna yang terlalu panjang. */
+
+/* Tombol global. */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 0 18px; border-radius: 999px; font-weight: 900; transition: transform .18s ease, box-shadow .18s ease, background .18s ease; } /* Membuat tombol konsisten. */
+.btn:hover { transform: translateY(-1px); } /* Memberi efek hover ringan. */
+.btn-primary { color: #fff; background: linear-gradient(135deg, var(--primary), #1a8f57); box-shadow: 0 12px 30px rgba(10,107,63,.24); } /* Gaya tombol utama. */
+.btn-soft { color: var(--primary-dark); background: #e8f4e7; } /* Gaya tombol sekunder hijau lembut. */
+.btn-light { color: #24362a; background: #fff; border: 1px solid var(--line); } /* Gaya tombol netral. */
+.btn-danger { color: #fff; background: var(--danger); } /* Gaya tombol berbahaya. */
+.btn-small { min-height: 36px; padding: 0 13px; font-size: .88rem; } /* Ukuran tombol kecil. */
+
+/* Hero dan section. */
+.hero-clean { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(320px, .8fr); gap: 24px; align-items: stretch; padding: 40px 0 28px; } /* Membagi hero menjadi teks dan kartu ringkasan. */
+.hero-copy, .hero-card, .panel, .filter-card, .page-hero, .workspace-card, .stat-strip { border: 1px solid rgba(219,231,214,.9); border-radius: var(--radius); background: rgba(255,255,255,.9); box-shadow: var(--shadow); } /* Memberi gaya kartu pada elemen utama. */
+.hero-copy { padding: clamp(28px, 5vw, 56px); } /* Memberi ruang dalam hero teks. */
+.hero-copy h1, .page-hero h1 { margin: 8px 0 14px; font-size: clamp(2rem, 5vw, 4.5rem); line-height: .98; letter-spacing: -.05em; } /* Mengatur judul besar responsif. */
+.hero-copy p, .page-hero p, .section-title p, .panel-head p { color: var(--muted); font-size: 1.03rem; line-height: 1.7; } /* Mengatur paragraf penjelas. */
+.eyebrow { display: inline-flex; color: var(--primary); font-weight: 1000; text-transform: uppercase; letter-spacing: .12em; font-size: .74rem; } /* Label kecil di atas judul. */
+.hero-actions, .row-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; } /* Mengatur tombol aksi agar bisa wrap. */
+.hero-card { display: grid; align-content: center; gap: 18px; padding: 28px; } /* Mengatur kartu ringkasan hero. */
+.hero-card h2 { margin: 0; font-size: clamp(2rem, 4vw, 3.5rem); letter-spacing: -.05em; color: var(--primary-dark); } /* Mengatur nominal tertinggi. */
+.live-dot { display: inline-flex; align-items: center; gap: 8px; width: max-content; padding: 8px 12px; border-radius: 999px; background: #eaf8ed; color: var(--primary-dark); font-weight: 900; } /* Badge live sistem. */
+.live-dot i { width: 9px; height: 9px; border-radius: 50%; background: #21b365; box-shadow: 0 0 0 7px rgba(33,179,101,.13); } /* Titik live hijau. */
+.metric-grid, .stat-strip { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; } /* Grid metrik tiga kolom. */
+.metric-grid div, .stat-strip div, .mini-stat { display: grid; gap: 4px; padding: 16px; border-radius: 20px; background: var(--surface-soft); border: 1px solid var(--line); } /* Gaya kartu metrik kecil. */
+.metric-grid strong, .stat-strip strong, .mini-stat strong { font-size: 1.8rem; color: var(--primary-dark); } /* Angka statistik dibuat menonjol. */
+.metric-grid span, .stat-strip span, .mini-stat span { color: var(--muted); font-weight: 800; } /* Label statistik. */
+body[data-page="admin"] .stat-strip { border-color: rgba(242,183,5,.4); background: linear-gradient(135deg, #ffffff, var(--admin-soft)); } /* Statistik admin diberi penanda kuning. */
+body[data-page="admin"] .stat-strip strong { color: var(--admin-dark); } /* Angka statistik admin kuning gelap. */
+body[data-page="petani"] .mini-stat strong { color: var(--penjual-dark); } /* Angka ringkasan penjual hijau. */
+body[data-page="pembeli"] .section-title .eyebrow { color: var(--pembeli-accent); } /* Label section pembeli biru. */
+.section { padding: 22px 0; } /* Jarak vertikal antar section. */
+.section-title { margin-bottom: 18px; } /* Jarak judul section ke konten. */
+.section-title h2, .panel h2 { margin: 0 0 8px; font-size: clamp(1.5rem, 3vw, 2.3rem); letter-spacing: -.03em; } /* Judul section dan panel. */
+.workspace-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; } /* Grid kartu workspace. */
+.workspace-card { display: grid; gap: 10px; padding: 24px; transition: transform .18s ease, border-color .18s ease; } /* Gaya kartu navigasi workspace. */
+.workspace-card:hover { transform: translateY(-3px); border-color: rgba(10,107,63,.35); } /* Efek hover kartu workspace. */
+.workspace-card span { width: 42px; height: 42px; display: grid; place-items: center; border-radius: 14px; color: #fff; background: var(--primary); font-weight: 1000; } /* Nomor kartu workspace. */
+.workspace-card h3 { margin: 0; font-size: 1.25rem; } /* Judul kartu workspace. */
+.workspace-card p { margin: 0; color: var(--muted); line-height: 1.6; } /* Deskripsi kartu workspace. */
+.page-hero { padding: clamp(26px, 5vw, 46px); margin-bottom: 24px; overflow: hidden; } /* Header halaman internal. */
+.role-petani { border-color: rgba(10,143,85,.28); background: linear-gradient(135deg, #ffffff, var(--penjual-soft)); box-shadow: 0 24px 70px rgba(10,143,85,.14); } /* Warna hero penjual: hijau. */
+.role-pembeli { border-color: rgba(31,118,210,.28); background: linear-gradient(135deg, #ffffff, var(--pembeli-soft)); box-shadow: 0 24px 70px rgba(31,118,210,.12); } /* Warna hero pembeli: biru. */
+.role-admin { border-color: rgba(242,183,5,.42); background: linear-gradient(135deg, #ffffff, var(--admin-soft)); box-shadow: 0 24px 70px rgba(242,183,5,.16); } /* Warna hero admin: kuning. */
+.role-petani .eyebrow, body.theme-penjual .eyebrow { color: var(--penjual-accent); } /* Label penjual hijau. */
+.role-pembeli .eyebrow, body.theme-pembeli .eyebrow { color: var(--pembeli-accent); } /* Label pembeli biru. */
+.role-admin .eyebrow, body.theme-admin .eyebrow { color: var(--admin-dark); } /* Label admin kuning gelap. */
+body.theme-admin .auth-state { border-color: rgba(242,183,5,.42); background: linear-gradient(135deg, #ffffff, var(--admin-soft)); } /* Pesan akses bertema admin. */
+body.theme-penjual .auth-state { border-color: rgba(10,143,85,.28); background: linear-gradient(135deg, #ffffff, var(--penjual-soft)); } /* Pesan akses bertema penjual. */
+body.theme-pembeli .auth-state { border-color: rgba(31,118,210,.28); background: linear-gradient(135deg, #ffffff, var(--pembeli-soft)); } /* Pesan akses bertema pembeli. */
+.role-lelang { background: linear-gradient(135deg, #ffffff, #effaf0); } /* Warna hero marketplace. */
+.role-transaksi { background: linear-gradient(135deg, #ffffff, #f3f0ff); } /* Warna hero transaksi. */
+.role-shipping { background: linear-gradient(135deg, #ffffff, #edf9fb); } /* Warna hero pengiriman. */
+
+/* Layout panel dan form. */
+.two-column { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(280px, .6fr); gap: 18px; align-items: start; margin-bottom: 22px; } /* Membuat layout dua kolom. */
+.panel { padding: 24px; } /* Memberi ruang panel. */
+.compact-panel { position: sticky; top: 110px; } /* Membuat panel ringkasan menempel saat scroll desktop. */
+.form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; } /* Membuat form dua kolom. */
+.form-stack { display: grid; gap: 14px; } /* Membuat form satu kolom. */
+.span-2 { grid-column: span 2; } /* Membentangkan elemen form ke dua kolom. */
+.ai-box { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 18px; border: 1px dashed rgba(10,107,63,.42); border-radius: 22px; background: #f4fbf2; } /* Kotak rekomendasi harga AI. */
+.ai-box strong { display: block; margin: 8px 0; color: var(--primary-dark); font-size: 1.4rem; } /* Nominal rekomendasi AI. */
+.ai-box p, .muted { color: var(--muted); line-height: 1.6; } /* Teks penjelas lembut. */
+.price-advice-actions { display: grid; gap: 10px; min-width: 190px; } /* Memisahkan tombol hitung dari pilihan keputusan harga penjual. */
+.price-choice-actions { display: flex; flex-wrap: wrap; gap: 10px; } /* Menampilkan dua pilihan setelah saran harga berhasil dihitung. */
+.price-choice-actions .btn { flex: 1 1 100%; } /* Menyusun dua pilihan secara vertikal agar label tombol tetap terbaca. */
+.price-choice-actions[hidden] { display: none; } /* Menyembunyikan pilihan sebelum rekomendasi tersedia. */
+.auth-layout { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: 20px; align-items: start; } /* Layout login/register. */
+.auth-copy { padding: 32px 0; } /* Ruang teks autentikasi. */
+.auth-copy h1 { font-size: clamp(2.1rem, 5vw, 4rem); line-height: 1; letter-spacing: -.05em; margin: 8px 0 14px; } /* Judul halaman login. */
+.auth-copy p { color: var(--muted); line-height: 1.7; } /* Paragraf halaman login. */
+.auth-panels { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; } /* Dua panel login dan register. */
+.notice-card { display: grid; gap: 6px; margin-top: 20px; padding: 18px; border-radius: 22px; background: #eaf4e6; color: var(--primary-dark); font-weight: 900; } /* Kartu informasi role. */
+.filter-card { display: grid; grid-template-columns: 1fr .65fr .5fr auto; gap: 10px; padding: 16px; margin-bottom: 18px; } /* Kartu filter marketplace. */
+
+/* Kartu lelang dan data list. */
+.auction-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; } /* Grid kartu lelang tiga kolom. */
+.auction-card { display: grid; gap: 14px; padding: 18px; border: 1px solid var(--line); border-radius: 24px; background: var(--surface); box-shadow: 0 16px 48px rgba(10, 38, 20, .08); } /* Gaya kartu lelang. */
+.auction-top { display: flex; justify-content: space-between; gap: 12px; align-items: start; } /* Area atas kartu lelang. */
+.crop-icon { display: grid; place-items: center; width: 58px; height: 58px; border-radius: 20px; background: #eef8e9; font-size: 1.8rem; } /* Ikon komoditas. */
+.status-chip { display: inline-flex; width: max-content; align-items: center; padding: 6px 10px; border-radius: 999px; background: #eef1ed; color: #3a4f40; font-size: .8rem; font-weight: 900; } /* Chip status umum. */
+.status-chip.open { background: #e7f8ee; color: #0d6b42; } /* Chip status open. */
+.status-chip.closed { background: #f1f0ed; color: #5b584d; } /* Chip status closed. */
+.status-chip.paid { background: #e7f8ee; color: #0d6b42; } /* Chip status paid. */
+.status-chip.waiting_confirmation { background: #fff3d9; color: #8a5700; } /* Chip status waiting confirmation. */
+.auction-card h3 { margin: 0; font-size: 1.12rem; } /* Judul kartu lelang. */
+.auction-meta { display: flex; flex-wrap: wrap; gap: 8px; color: var(--muted); font-weight: 800; font-size: .9rem; } /* Metadata kartu lelang. */
+.price-line { display: grid; gap: 4px; padding: 14px; border-radius: 18px; background: var(--surface-soft); } /* Blok harga utama. */
+.price-line strong { color: var(--primary-dark); font-size: 1.35rem; } /* Harga tertinggi pada kartu. */
+.card-actions { display: grid; gap: 10px; } /* Area aksi kartu. */
+.inline-bid { display: grid; grid-template-columns: 1fr auto; gap: 8px; } /* Input bid dan tombol dalam satu baris. */
+.data-list { display: grid; gap: 12px; } /* Daftar transaksi/payment/shipping. */
+.data-card { display: grid; gap: 12px; padding: 18px; border: 1px solid var(--line); border-radius: 22px; background: var(--surface); box-shadow: 0 12px 36px rgba(10, 38, 20, .06); } /* Kartu data list. */
+.data-card-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; } /* Header kartu data. */
+.data-card h3 { margin: 0; } /* Judul kartu data. */
+.data-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; } /* Grid detail data. */
+.data-grid div { display: grid; gap: 4px; padding: 12px; border-radius: 16px; background: var(--surface-soft); } /* Sel detail data. */
+.data-grid span { color: var(--muted); font-size: .84rem; font-weight: 800; } /* Label detail data. */
+.data-grid strong { color: var(--text); } /* Isi detail data. */
+.empty-state { padding: 28px; border: 1px dashed var(--line); border-radius: 22px; background: rgba(255,255,255,.72); color: var(--muted); font-weight: 800; } /* Tampilan data kosong. */
+
+
+.settings-grid { display: grid; grid-template-columns: .9fr 1.1fr; gap: 18px; align-items: stretch; } /* Grid halaman pengaturan akun. */
+.profile-panel { display: flex; align-items: center; gap: 18px; } /* Panel profil akun aktif. */
+.profile-avatar { width: 76px; height: 76px; border-radius: 24px; display: grid; place-items: center; background: var(--primary); color: #fff; font-size: 1.4rem; font-weight: 1000; } /* Avatar inisial user. */
+.profile-content { display: grid; gap: 6px; } /* Konten teks profil. */
+.profile-content h2 { margin: 0; } /* Nama akun pada profil. */
+.profile-content p { margin: 0; color: var(--muted); font-weight: 800; } /* Email akun pada profil. */
+.one-column { grid-template-columns: 1fr; } /* Grid detail satu kolom untuk halaman pengaturan. */
+.mt-16 { margin-top: 16px; } /* Margin atas kecil untuk tombol aksi. */
+
+/* Dialog live dan toast. */
+.live-dialog { width: min(860px, calc(100% - 32px)); border: 0; border-radius: 28px; padding: 0; background: #fff; box-shadow: var(--shadow); } /* Dialog live bidding dibuat lebih lebar agar statistik, peserta, dan bid tidak bertumpuk. */
+.live-dialog::backdrop { background: rgba(8, 20, 12, .44); backdrop-filter: blur(4px); } /* Latar gelap dialog. */
+.live-box { display: grid; gap: 16px; padding: 24px; } /* Konten dialog live. */
+.live-box h2 { margin: 6px 0 8px; font-size: clamp(1.55rem, 3vw, 2.2rem); letter-spacing: -.03em; } /* Judul live dibuat tegas namun tetap responsif. */
+.live-stat-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; } /* Grid statistik live untuk harga, timer, status, dan peserta. */
+.live-stat-grid div { display: grid; gap: 4px; padding: 14px; border-radius: 18px; background: var(--surface-soft); border: 1px solid var(--line); } /* Kartu kecil statistik live. */
+.live-stat-grid span { color: var(--muted); font-size: .82rem; font-weight: 900; } /* Label statistik live. */
+.live-stat-grid strong { color: var(--primary-dark); font-size: 1.08rem; overflow-wrap: anywhere; } /* Nilai statistik live. */
+.live-panel-grid { display: grid; grid-template-columns: .85fr 1.15fr; gap: 12px; } /* Membagi panel peserta dan panel riwayat bid. */
+.live-panel { display: grid; gap: 10px; align-content: start; min-height: 180px; padding: 14px; border: 1px solid var(--line); border-radius: 20px; background: #fff; } /* Panel live terpisah agar tidak menampilkan data mentah. */
+.live-panel h3 { margin: 0; font-size: 1rem; } /* Judul panel live. */
+.participant-list { display: flex; flex-wrap: wrap; gap: 8px; align-content: start; max-height: 180px; overflow: auto; } /* Daftar peserta live berbentuk chip. */
+.participant-chip { display: inline-flex; align-items: center; padding: 7px 10px; border-radius: 999px; background: #eaf4e6; color: var(--primary-dark); font-weight: 900; font-size: .86rem; } /* Chip nama peserta. */
+.bid-feed { display: grid; gap: 8px; max-height: 190px; overflow: auto; } /* Riwayat bid live dibuat scroll vertikal. */
+.bid-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 10px; align-items: center; padding: 10px; border-radius: 16px; background: var(--surface-soft); border: 1px solid var(--line); } /* Baris bid yang rapi dan mudah dibaca. */
+.bid-row span { font-weight: 900; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } /* Nama pembeli pada baris bid. */
+.bid-row strong { color: var(--primary-dark); } /* Nominal bid pada baris bid. */
+.bid-row small { grid-column: 1 / -1; color: var(--muted); font-weight: 800; } /* Waktu bid pada baris bid. */
+.bid-row.highlight { border-color: rgba(10,107,63,.32); box-shadow: 0 10px 24px rgba(10,107,63,.08); } /* Sorotan bid terbaru. */
+.live-log-clean { display: grid; gap: 8px; max-height: 130px; overflow: auto; padding: 12px; border-radius: 18px; background: #f7faf4; border: 1px dashed var(--line); } /* Log event hanya menampilkan teks ringkas, bukan JSON. */
+.live-log-clean p { margin: 0; color: var(--muted); font-weight: 800; } /* Teks event live. */
+.live-empty { margin: 0; font-weight: 800; } /* Empty state kecil di modal live. */
+.toast-wrap { position: fixed; right: 18px; bottom: 18px; z-index: 99; display: grid; gap: 10px; width: min(360px, calc(100% - 36px)); } /* Posisi toast. */
+.toast { padding: 14px 16px; border-radius: 18px; color: #fff; background: #1f3326; box-shadow: var(--shadow); transition: .18s ease; } /* Kartu toast. */
+.toast strong { display: block; margin-bottom: 3px; } /* Judul toast. */
+.toast p { margin: 0; opacity: .88; } /* Pesan toast. */
+.toast.success { background: var(--primary); } /* Toast sukses. */
+.toast.error { background: var(--danger); } /* Toast error. */
+.footer { display: flex; justify-content: space-between; gap: 16px; margin: 34px 0 22px; color: var(--muted); font-weight: 800; font-size: .92rem; } /* Footer halaman. */
+
+/* Responsif tablet dan ponsel. */
+@media (max-width: 980px) { /* Breakpoint tablet. */
+  .topbar { align-items: stretch; border-radius: 28px; flex-direction: column; } /* Header menjadi vertikal. */
+  .nav-links { justify-content: flex-start; } /* Navigasi rata kiri. */
+  .hero-clean, .two-column, .auth-layout, .settings-grid { grid-template-columns: 1fr; } /* Layout dua kolom menjadi satu kolom. */
+  .workspace-grid, .auction-grid, .auth-panels { grid-template-columns: repeat(2, minmax(0, 1fr)); } /* Grid empat/tiga kolom menjadi dua kolom. */
+  .live-stat-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } /* Statistik live menjadi dua kolom pada tablet. */
+  .live-panel-grid { grid-template-columns: 1fr; } /* Panel peserta dan bid ditumpuk pada tablet. */
+  .filter-card { grid-template-columns: 1fr 1fr; } /* Filter menjadi dua kolom. */
+  .compact-panel { position: static; } /* Panel ringkasan tidak sticky di tablet. */
+} /* Menutup breakpoint tablet. */
+@media (max-width: 640px) { /* Breakpoint ponsel. */
+  .page-shell { width: min(100% - 20px, 1180px); } /* Mengurangi margin samping. */
+  .workspace-grid, .auction-grid, .auth-panels, .metric-grid, .stat-strip, .data-grid, .filter-card, .form-grid, .live-stat-grid { grid-template-columns: 1fr; } /* Semua grid menjadi satu kolom. */
+  .span-2 { grid-column: span 1; } /* Elemen span dua kolom kembali satu kolom. */
+  .session-box { flex-wrap: wrap; } /* Area sesi dapat turun baris. */
+  .ai-box { align-items: stretch; flex-direction: column; } /* Kotak saran harga ditumpuk agar tidak meluber pada layar kecil. */
+  .price-advice-actions { min-width: 0; width: 100%; } /* Area tombol mengikuti lebar layar ponsel. */
+  .hero-copy, .page-hero, .panel { padding: 22px; } /* Padding diperkecil pada ponsel. */
+} /* Menutup breakpoint ponsel. */
+
+/* Penyempurnaan tampilan mobile agar header, menu, dan hero lebih ringkas di layar HP. */
+@media (max-width: 640px) {
+  body {
+    background: linear-gradient(180deg, #fbfff7 0%, #eef6ea 100%);
+  }
+  .page-shell {
+    width: calc(100% - 16px);
+  }
+  .topbar {
+    top: 8px;
+    gap: 10px;
+    padding: 12px;
+    margin: 8px 0 18px;
+    border-radius: 24px;
+    align-items: stretch;
+  }
+  .brand {
+    width: 100%;
+    gap: 10px;
+  }
+  .brand-mark {
+    width: 38px;
+    height: 38px;
+    border-radius: 13px;
+    font-size: .86rem;
+  }
+  .brand-text strong {
+    font-size: .96rem;
+  }
+  .brand-text small {
+    font-size: .72rem;
+  }
+  .nav-links {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 7px;
+  }
+  .nav-links a {
+    width: 100%;
+    padding: 9px 4px;
+    text-align: center;
+    font-size: .78rem;
+    line-height: 1.1;
+  }
+  .session-box {
+    width: 100%;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    gap: 7px;
+    align-items: center;
+  }
+  .session-name {
+    max-width: 100%;
+    font-size: .78rem;
+  }
+  .btn-small {
+    min-height: 34px;
+    padding: 0 11px;
+    font-size: .78rem;
+  }
+  .hero-clean {
+    padding: 12px 0 18px;
+    gap: 14px;
+  }
+  .hero-copy,
+  .hero-card,
+  .page-hero,
+  .panel,
+  .filter-card,
+  .workspace-card,
+  .data-card,
+  .auction-card {
+    border-radius: 22px;
+  }
+  .hero-copy,
+  .page-hero,
+  .panel {
+    padding: 20px;
+  }
+  .hero-copy h1,
+  .page-hero h1 {
+    font-size: clamp(2rem, 10vw, 2.75rem);
+    line-height: 1.02;
+    letter-spacing: -.045em;
+  }
+  .hero-copy p,
+  .page-hero p,
+  .section-title p,
+  .panel-head p {
+    font-size: .94rem;
+    line-height: 1.6;
+  }
+  .eyebrow {
+    font-size: .67rem;
+    letter-spacing: .11em;
+  }
+  .section {
+    padding: 16px 0;
+  }
+  .section-title h2,
+  .panel h2 {
+    font-size: 1.55rem;
+  }
+  .workspace-card {
+    padding: 18px;
+  }
+  .filter-card {
+    padding: 12px;
+    gap: 8px;
+  }
+  input,
+  select,
+  textarea {
+    padding: 12px 13px;
+    font-size: .92rem;
+  }
+  .auction-grid,
+  .workspace-grid,
+  .auth-panels,
+  .metric-grid,
+  .stat-strip,
+  .data-grid,
+  .filter-card,
+  .form-grid,
+  .live-stat-grid {
+    grid-template-columns: 1fr;
+  }
+  .inline-bid {
+    grid-template-columns: 1fr;
+  }
+  .card-actions .btn,
+  .inline-bid .btn,
+  .hero-actions .btn,
+  .row-actions .btn {
+    width: 100%;
+  }
+  .footer {
+    display: grid;
+    gap: 6px;
+    text-align: center;
+    font-size: .78rem;
+    margin: 22px 0 14px;
+  }
+  .live-dialog {
+    width: calc(100% - 18px);
+    border-radius: 22px;
+  }
+  .live-box {
+    padding: 18px;
+  }
+}
+
+/* Tampilan invoice dengan kontras lebih kuat dan alur konfirmasi admin yang jelas. */
+.invoice-card { display: grid; gap: 14px; min-width: 0; overflow: hidden; padding: 18px; border: 2px solid #c6dccc; border-radius: 24px; background: #ffffff; box-shadow: 0 16px 42px rgba(10, 38, 20, .10); } /* Kartu invoice utama. */
+.invoice-card.is-paid { border-color: #56a878; background: linear-gradient(180deg, #ffffff 0%, #f1fbf4 100%); box-shadow: 0 18px 46px rgba(6, 74, 45, .14); } /* Kartu invoice lunas. */
+.invoice-head { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: start; gap: 16px; padding: 18px; border-radius: 19px; color: #fff; background: linear-gradient(135deg, #064a2d 0%, #0a7d49 100%); box-shadow: inset 0 0 0 1px rgba(255,255,255,.10); } /* Header invoice dibuat tegas dan mudah dibaca. */
+.invoice-identity { display: grid; min-width: 0; gap: 6px; } /* Identitas invoice tidak boleh mendorong nominal keluar kartu. */
+.invoice-head .eyebrow { color: #d7ffe7; } /* Label invoice kontras di atas header hijau. */
+.invoice-head h3 { margin: 0; max-width: 100%; color: #fff; font-size: clamp(.98rem, 1.65vw, 1.28rem); line-height: 1.28; letter-spacing: .01em; overflow-wrap: anywhere; word-break: normal; } /* Nomor invoice tetap terbaca di panel sempit. */
+.invoice-head .status-chip { border: 1px solid rgba(255,255,255,.36); background: rgba(255,255,255,.92); } /* Status tetap jelas di dalam header. */
+.invoice-amount { align-self: start; color: #fff; font-size: clamp(1.18rem, 2vw, 1.65rem); line-height: 1.15; white-space: nowrap; } /* Nominal invoice. */
+.amount-highlight { color: var(--primary-dark); font-size: 1.35rem; white-space: nowrap; } /* Nominal transaksi. */
+.payment-status-note { margin: 0; padding: 12px 14px; border: 1px solid #d9e6d9; border-radius: 16px; color: #405247; background: #f7faf6; font-size: .88rem; font-weight: 800; line-height: 1.5; } /* Informasi status cetak invoice. */
+.payment-status-note.waiting_confirmation { border-color: #f0ce84; color: #704700; background: #fff8e8; } /* Menunggu konfirmasi admin. */
+.payment-status-note.paid { border-color: #8bc6a2; color: #075b36; background: #eaf8ef; } /* Pelunasan dikonfirmasi. */
+.payment-status-note.failed { border-color: #e3a1a1; color: #8b2323; background: #fff0f0; } /* Pembayaran gagal. */
+.invoice-detail-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(135px, 1fr)); gap: 10px; } /* Grid detail invoice otomatis. */
+.invoice-detail-grid div { display: grid; gap: 5px; min-width: 0; padding: 13px; border: 1px solid #cfdfcf; border-radius: 17px; background: #f9fcf8; } /* Sel detail invoice. */
+.invoice-detail-grid span { color: #5a6f60; font-size: .76rem; font-weight: 1000; text-transform: uppercase; letter-spacing: .035em; } /* Label detail invoice. */
+.invoice-detail-grid strong { overflow-wrap: anywhere; color: #102015; line-height: 1.35; } /* Nilai detail invoice. */
+.invoice-create-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 10px; align-items: center; } /* Baris pembuatan invoice. */
+.invoice-actions { display: flex; flex-wrap: wrap; gap: 10px; justify-content: flex-end; } /* Area tombol invoice. */
+.qris-panel { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 16px; align-items: center; min-width: 0; padding: 16px; border-radius: 20px; background: #edf8e9; border: 1px solid #b9d7bf; } /* Panel QRIS simulasi responsif. */
+.qris-media { display: flex; justify-content: center; min-width: 0; } /* Wrapper gambar QRIS. */
+.qris-visual { display: block; width: clamp(156px, 28vw, 207px); max-width: 100%; margin: 0; padding: 0; border-radius: 18px; background: #fff; border: 1px solid var(--line); overflow: hidden; box-shadow: 0 10px 28px rgba(10, 38, 20, .08); } /* Kotak QRIS. */
+.qris-visual img { display: block; width: 100%; height: auto; } /* Gambar QRIS proporsional. */
+.qris-info { display: grid; gap: 6px; min-width: 0; } /* Informasi QRIS. */
+.qris-info strong { font-size: 1.15rem; color: var(--primary-dark); } /* Judul QRIS. */
+.qris-info p { margin: 0; color: var(--muted); font-weight: 800; line-height: 1.5; } /* Instruksi QRIS. */
+.qris-info span { color: var(--muted); font-size: .78rem; font-weight: 900; text-transform: uppercase; letter-spacing: .08em; } /* Label kode referensi. */
+.qris-info code { width: max-content; max-width: 100%; overflow-wrap: anywhere; padding: 8px 10px; border-radius: 12px; background: #fff; color: var(--primary-dark); font-weight: 900; } /* Kode invoice QRIS. */
+.transaction-card { background: #fff; } /* Kartu transaksi dibuat netral. */
+.panel, .data-list, .two-column { min-width: 0; } /* Mencegah konten melebar keluar panel. */
+
+/* Sidebar pembayaran admin dibuat lebih lebar, terstruktur, dan tidak memaksa nomor invoice turun per karakter. */
+.admin-finance-grid { grid-template-columns: minmax(0, .82fr) minmax(470px, 1.18fr); gap: 22px; } /* Pembayaran mendapat ruang lebih besar daripada transaksi. */
+.admin-finance-grid .panel-head { margin-bottom: 16px; padding-bottom: 14px; border-bottom: 1px solid var(--line); } /* Pemisah judul panel. */
+.admin-finance-grid .panel-head h2 { margin: 0 0 5px; } /* Judul panel lebih rapat. */
+.admin-finance-grid .panel-head p { margin: 0; font-size: .92rem; } /* Keterangan panel. */
+.admin-payment-panel { min-width: 0; border-color: rgba(10,107,63,.22); background: linear-gradient(180deg, #ffffff 0%, #f3faf4 100%); } /* Sidebar pembayaran. */
+#adminPembayaranList .invoice-card { padding: 16px; border-radius: 22px; } /* Kartu lebih ringkas di sidebar. */
+#adminPembayaranList .invoice-head { padding: 16px; } /* Header ringkas di sidebar. */
+#adminPembayaranList .invoice-detail-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } /* Detail tersusun rapi dua kolom. */
+#adminPembayaranList .qris-panel { grid-template-columns: 150px minmax(0, 1fr); } /* QRIS tidak membuat sidebar terlalu panjang. */
+#adminPembayaranList .qris-visual { width: 145px; } /* Ukuran QRIS khusus sidebar. */
+
+.user-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; } /* Grid akun pengguna admin. */
+.mini-user-card { display: grid; gap: 5px; padding: 16px; border: 1px solid var(--line); border-radius: 20px; background: #fff; box-shadow: 0 10px 28px rgba(10, 38, 20, .05); } /* Kartu user admin. */
+.mini-user-card strong { color: var(--text); overflow-wrap: anywhere; } /* Nama user admin. */
+.mini-user-card span { color: var(--muted); font-weight: 800; overflow-wrap: anywhere; } /* Email user admin. */
+.mini-user-card small { color: var(--primary-dark); font-weight: 900; } /* Status user admin. */
+
+@media (max-width: 1080px) { /* Responsif laptop kecil. */
+  .admin-finance-grid { grid-template-columns: 1fr; } /* Panel transaksi dan pembayaran ditumpuk. */
+  #adminPembayaranList .qris-panel { grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); } /* QRIS kembali fleksibel. */
+}
+
+@media (max-width: 980px) { /* Responsif tablet untuk invoice dan akun. */
+  .invoice-detail-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } /* Detail invoice dua kolom. */
+  .user-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } /* User admin dua kolom. */
+} /* Akhir breakpoint tablet. */
+
+@media (max-width: 640px) { /* Responsif ponsel untuk invoice dan QRIS. */
+  .invoice-card { padding: 14px; border-radius: 21px; } /* Kartu invoice lebih ringkas di HP. */
+  .invoice-head { grid-template-columns: 1fr; gap: 11px; padding: 15px; } /* Header invoice ditumpuk di HP. */
+  .invoice-amount { white-space: normal; } /* Nominal dapat turun baris di HP. */
+  .invoice-detail-grid, .user-grid, #adminPembayaranList .invoice-detail-grid { grid-template-columns: 1fr; } /* Detail dan user satu kolom. */
+  .invoice-create-row { grid-template-columns: 1fr; } /* Select dan tombol invoice ditumpuk. */
+  .invoice-actions { justify-content: stretch; } /* Tombol aksi memenuhi lebar. */
+  .invoice-actions .btn { width: 100%; } /* Tombol invoice penuh di HP. */
+  .qris-panel, #adminPembayaranList .qris-panel { grid-template-columns: 1fr; justify-items: center; text-align: center; } /* Panel QRIS ditumpuk di HP. */
+  .qris-visual, #adminPembayaranList .qris-visual { width: min(207px, 100%); } /* QRIS tetap proporsional di HP. */
+  .qris-info code { width: 100%; } /* Kode referensi memenuhi panel HP. */
+} /* Akhir breakpoint ponsel. */
+
+/* ========================================================================== */
+/* Revisi final: akses admin, invoice, panel pembayaran, dan responsivitas.    */
+/* ========================================================================== */
+
+/* Admin tidak pernah mendapat kontrol bid, termasuk bila browser masih memuat markup lama. */
+body.theme-admin .inline-bid,
+body.theme-admin [data-place-bid],
+body.theme-admin [data-bid-input] {
+  display: none !important;
+}
+
+/* Dashboard admin diberi ruang kerja sedikit lebih lebar tanpa mengubah identitas visual utama. */
+body[data-page="admin"] .page-shell {
+  width: min(1320px, calc(100% - 32px));
+}
+
+/* Navigasi kontrol admin memudahkan akses ke seluruh proses penjualan. */
+.admin-control-nav {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin: 0 0 22px;
+}
+.admin-control-link {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 4px 11px;
+  align-items: center;
+  min-width: 0;
+  padding: 16px;
+  border: 1px solid rgba(242, 183, 5, .34);
+  border-radius: 20px;
+  background: linear-gradient(145deg, #fffefa 0%, #fff8dc 100%);
+  box-shadow: 0 12px 30px rgba(63, 48, 0, .07);
+  transition: transform .18s ease, border-color .18s ease, box-shadow .18s ease;
+}
+.admin-control-link:hover {
+  transform: translateY(-2px);
+  border-color: rgba(196, 122, 0, .55);
+  box-shadow: 0 16px 34px rgba(63, 48, 0, .11);
+}
+.admin-control-link > span {
+  grid-row: 1 / 3;
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 13px;
+  color: #fff;
+  background: #8a6500;
+  font-size: .78rem;
+  font-weight: 1000;
+}
+.admin-control-link strong {
+  min-width: 0;
+  color: #372b05;
+  font-size: .94rem;
+  line-height: 1.25;
+}
+.admin-control-link small {
+  min-width: 0;
+  color: #786b3e;
+  font-size: .76rem;
+  font-weight: 750;
+  line-height: 1.35;
+}
+
+/* Detail penjualan pada dialog live. */
+.auction-detail-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+.auction-detail-grid > div {
+  display: grid;
+  gap: 5px;
+  min-width: 0;
+  padding: 12px 13px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: #fbfdf9;
+}
+.auction-detail-grid span {
+  color: var(--muted);
+  font-size: .72rem;
+  font-weight: 950;
+  letter-spacing: .045em;
+  text-transform: uppercase;
+}
+.auction-detail-grid strong {
+  min-width: 0;
+  color: var(--text);
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+
+/* Panel transaksi dan pembayaran admin: pembayaran memperoleh lebar yang memadai. */
+.admin-finance-grid {
+  display: grid;
+  grid-template-columns: minmax(330px, .72fr) minmax(0, 1.28fr);
+  gap: 22px;
+  align-items: start;
+  padding: 22px 0;
+}
+.admin-finance-grid > .panel {
+  min-width: 0;
+  padding: 24px;
+}
+.admin-finance-grid .panel-head {
+  display: grid;
+  gap: 5px;
+  margin: 0 0 18px;
+  padding: 0 0 15px;
+  border-bottom: 1px solid var(--line);
+}
+.admin-finance-grid .panel-head h2,
+.admin-finance-grid .panel-head p {
+  margin: 0;
+}
+.admin-transaction-panel {
+  background: linear-gradient(180deg, #ffffff 0%, #fbfcf8 100%);
+}
+.admin-payment-panel {
+  min-width: 0;
+  border-color: rgba(10, 107, 63, .24);
+  background: linear-gradient(180deg, #ffffff 0%, #f3faf4 100%);
+}
+.admin-transaction-list,
+.admin-payment-list {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+  min-width: 0;
+}
+.admin-transaction-list .data-card,
+.admin-payment-list .invoice-card {
+  margin: 0;
+}
+
+/* Struktur header invoice: status, nomor invoice, dan nominal tidak saling menekan. */
+.invoice-card {
+  gap: 14px;
+  min-width: 0;
+  padding: 18px;
+  border-width: 1px;
+  border-color: #bdd6c3;
+  border-radius: 22px;
+  box-shadow: 0 12px 32px rgba(10, 38, 20, .08);
+}
+.invoice-card.is-paid {
+  border-color: #4b9d6d;
+  box-shadow: 0 14px 36px rgba(6, 74, 45, .12);
+}
+.invoice-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 10px 16px;
+  align-items: end;
+  min-width: 0;
+  padding: 17px 18px;
+  border-radius: 18px;
+  background: linear-gradient(135deg, #053d27 0%, #0a7647 100%);
+}
+.invoice-title-row {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-width: 0;
+}
+.invoice-title-row .eyebrow {
+  color: #d8ffe8;
+}
+.invoice-title-row .status-chip {
+  flex: 0 0 auto;
+  border: 1px solid rgba(255, 255, 255, .34);
+  background: #fff;
+}
+.invoice-number {
+  min-width: 0;
+  margin: 0;
+  overflow: hidden;
+  color: #fff;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: clamp(.9rem, 1.35vw, 1.08rem);
+  line-height: 1.35;
+  letter-spacing: .015em;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.invoice-amount {
+  align-self: end;
+  color: #fff;
+  font-size: clamp(1.15rem, 2vw, 1.55rem);
+  line-height: 1.15;
+  text-align: right;
+  white-space: nowrap;
+}
+.payment-status-note {
+  padding: 11px 13px;
+  border-radius: 14px;
+  font-size: .84rem;
+  line-height: 1.45;
+}
+.invoice-detail-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 9px;
+}
+.invoice-detail-grid > div {
+  min-height: 72px;
+  padding: 12px;
+  border-radius: 15px;
+}
+.invoice-detail-grid span {
+  font-size: .69rem;
+  letter-spacing: .045em;
+}
+.invoice-detail-grid strong {
+  font-size: .9rem;
+}
+.invoice-actions {
+  justify-content: flex-end;
+  padding-top: 2px;
+}
+
+/* QRIS dipadatkan secara proporsional pada panel admin tanpa memotong informasi. */
+.admin-payment-list .qris-panel {
+  grid-template-columns: 132px minmax(0, 1fr);
+  gap: 15px;
+  padding: 14px;
+  border-radius: 17px;
+}
+.admin-payment-list .qris-visual {
+  width: 128px;
+  border-radius: 14px;
+}
+.admin-payment-list .qris-info strong {
+  font-size: 1.02rem;
+}
+.admin-payment-list .qris-info p {
+  font-size: .84rem;
+}
+.admin-payment-list .qris-info code {
+  width: 100%;
+  font-size: .78rem;
+}
+
+/* Kartu transaksi dan tombol dibuat konsisten serta tidak keluar dari panel. */
+.data-card,
+.auction-card,
+.panel {
+  min-width: 0;
+}
+.data-card-head {
+  gap: 14px;
+}
+.card-actions,
+.invoice-create-row,
+.invoice-actions,
+.row-actions {
+  min-width: 0;
+}
+
+@media (max-width: 1180px) {
+  .admin-finance-grid {
+    grid-template-columns: 1fr;
+  }
+  .admin-transaction-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 900px) {
+  .admin-control-nav {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .auction-detail-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .admin-transaction-list {
+    grid-template-columns: 1fr;
+  }
+  .invoice-detail-grid,
+  #adminPembayaranList .invoice-detail-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  body[data-page="admin"] .page-shell {
+    width: calc(100% - 16px);
+  }
+  .admin-control-nav,
+  .auction-detail-grid,
+  .invoice-detail-grid,
+  #adminPembayaranList .invoice-detail-grid {
+    grid-template-columns: 1fr;
+  }
+  .admin-finance-grid {
+    gap: 16px;
+    padding: 16px 0;
+  }
+  .admin-finance-grid > .panel {
+    padding: 18px;
+  }
+  .invoice-head {
+    grid-template-columns: 1fr;
+    align-items: start;
+    padding: 15px;
+  }
+  .invoice-title-row,
+  .invoice-number,
+  .invoice-amount {
+    grid-column: 1;
+  }
+  .invoice-number {
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+  .invoice-amount {
+    text-align: left;
+    white-space: normal;
+  }
+  .admin-payment-list .qris-panel {
+    grid-template-columns: 1fr;
+    justify-items: center;
+    text-align: center;
+  }
+  .admin-payment-list .qris-visual {
+    width: min(190px, 100%);
+  }
+  .invoice-actions .btn,
+  .invoice-create-row .btn {
+    width: 100%;
+  }
+}
+
+/* ========================================================================== */
+/* Revisi pembayaran cash, tombol konfirmasi admin, dan invoice terang.       */
+/* ========================================================================== */
+
+/* Kartu invoice menggunakan permukaan terang dan kontras teks yang tinggi. */
+.invoice-card,
+.admin-payment-list .invoice-card {
+  overflow: visible;
+  border: 1px solid #b9d8c2;
+  background: #ffffff;
+  box-shadow: 0 14px 34px rgba(17, 74, 42, .09);
+}
+.invoice-card.is-paid {
+  border: 2px solid #54a874;
+  background: linear-gradient(180deg, #ffffff 0%, #f5fcf7 100%);
+}
+.invoice-head,
+.admin-payment-list .invoice-head {
+  color: #063c25;
+  border: 1px solid #b9dbc5;
+  background: linear-gradient(135deg, #effaf2 0%, #ddf3e5 100%);
+  box-shadow: none;
+}
+.invoice-title-row .eyebrow,
+.invoice-head .eyebrow,
+.invoice-number,
+.invoice-amount {
+  color: #063c25;
+}
+.invoice-title-row .status-chip,
+.invoice-head .status-chip {
+  border-color: #9bc9aa;
+  background: #ffffff;
+}
+.invoice-number {
+  overflow: visible;
+  text-overflow: clip;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.invoice-amount {
+  color: #075b36;
+  font-weight: 1000;
+}
+.invoice-detail-grid > div {
+  border-color: #d3e4d7;
+  background: #fbfefb;
+}
+
+/* Tombol konfirmasi admin selalu terlihat jelas pada pembayaran belum lunas. */
+.admin-payment-confirm {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 14px;
+  align-items: center;
+  padding: 14px;
+  border: 1px solid #9dceb0;
+  border-radius: 17px;
+  background: #edf9f1;
+}
+.admin-payment-confirm > div {
+  display: grid;
+  gap: 3px;
+  min-width: 0;
+}
+.admin-payment-confirm strong {
+  color: #06452a;
+  font-size: .92rem;
+}
+.admin-payment-confirm span {
+  color: #4f6658;
+  font-size: .8rem;
+  font-weight: 750;
+  line-height: 1.4;
+}
+.admin-payment-confirm .btn {
+  min-width: 190px;
+}
+.admin-payment-confirm .btn:disabled {
+  cursor: not-allowed;
+  opacity: .62;
+  filter: grayscale(.15);
+}
+.invoice-actions-paid .btn {
+  min-width: 190px;
+}
+
+/* Area bukti cash hanya memuat unggahan gambar dan pratinjau hasil unggahan. */
+.cash-proof-panel {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(230px, .85fr);
+  gap: 16px;
+  align-items: center;
+  padding: 16px;
+  border: 1px solid #d1dfd3;
+  border-radius: 18px;
+  background: #fafdfa;
+}
+.cash-proof-panel.has-proof {
+  border-color: #9bc9aa;
+  background: #f2fbf5;
+}
+.cash-proof-panel.is-empty {
+  grid-template-columns: 1fr;
+  border-style: dashed;
+  background: #fffaf0;
+}
+.cash-proof-copy {
+  display: grid;
+  gap: 5px;
+  min-width: 0;
+}
+.cash-proof-copy .eyebrow {
+  color: #087044;
+}
+.cash-proof-copy strong {
+  color: #102b1b;
+  font-size: 1rem;
+}
+.cash-proof-copy p {
+  margin: 0;
+  color: #586b5e;
+  font-size: .84rem;
+  font-weight: 700;
+  line-height: 1.5;
+}
+.cash-proof-upload {
+  display: grid;
+  gap: 10px;
+  min-width: 0;
+}
+.cash-proof-upload input[type="file"] {
+  width: 100%;
+  min-width: 0;
+  padding: 10px;
+  border: 1px solid #cbdccf;
+  border-radius: 13px;
+  background: #ffffff;
+}
+.cash-proof-preview {
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+  padding: 10px;
+  border: 1px solid #b9d8c2;
+  border-radius: 15px;
+  color: #075b36;
+  background: #ffffff;
+  font-size: .78rem;
+  font-weight: 900;
+  text-align: center;
+}
+.cash-proof-preview img {
+  display: block;
+  width: 100%;
+  max-height: 220px;
+  object-fit: contain;
+  border-radius: 10px;
+  background: #f4f7f4;
+}
+
+@media (max-width: 760px) {
+  .cash-proof-panel,
+  .admin-payment-confirm {
+    grid-template-columns: 1fr;
+  }
+  .admin-payment-confirm .btn,
+  .invoice-actions-paid .btn,
+  .cash-proof-upload .btn {
+    width: 100%;
+    min-width: 0;
+  }
+}
+
+/* Menimpa aturan lama `.invoice-head h3` agar nomor invoice tetap gelap pada header terang. */
+.invoice-head .invoice-number {
+  color: #063c25;
+}
+
+/* Revisi batas pembayaran 30 menit dan unggah bukti cash yang lebih terlihat. */
+.payment-deadline {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 3px 16px;
+  align-items: center;
+  padding: 13px 15px;
+  border: 1px solid #e5b75b;
+  border-radius: 16px;
+  background: #fff8e8;
+  color: #5a3a00;
+}
+.payment-deadline span {
+  font-size: .78rem;
+  font-weight: 900;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+}
+.payment-deadline strong {
+  grid-row: 1 / span 2;
+  grid-column: 2;
+  min-width: 76px;
+  color: #9b3d00;
+  font-size: 1.3rem;
+  line-height: 1;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.payment-deadline small {
+  color: #795b22;
+  font-size: .75rem;
+  font-weight: 700;
+}
+.payment-deadline.is-compact {
+  margin-top: 4px;
+}
+.payment-deadline.is-expired {
+  border-color: #d88383;
+  background: #fff0f0;
+}
+.payment-deadline.is-expired strong {
+  color: #a41f1f;
+  font-size: .9rem;
+}
+.transaction-expired-note {
+  display: grid;
+  gap: 4px;
+  padding: 13px 15px;
+  border: 1px solid #e3a4a4;
+  border-radius: 15px;
+  background: #fff4f4;
+}
+.transaction-expired-note strong { color: #8a1f1f; }
+.transaction-expired-note span {
+  color: #6f4242;
+  font-size: .84rem;
+  font-weight: 700;
+  line-height: 1.45;
+}
+.cash-proof-panel.needs-upload {
+  border: 2px solid #12814f;
+  background: linear-gradient(180deg, #f5fff8 0%, #eaf8ef 100%);
+  box-shadow: 0 12px 30px rgba(8, 101, 59, .12);
+}
+.cash-proof-file-label {
+  position: relative;
+  display: flex;
+  min-height: 48px;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 16px;
+  border: 2px dashed #198754;
+  border-radius: 14px;
+  background: #ffffff;
+  color: #075b36;
+  cursor: pointer;
+  font-weight: 900;
+  text-align: center;
+}
+.cash-proof-file-label:hover,
+.cash-proof-file-label:focus-within {
+  border-style: solid;
+  background: #f0fbf4;
+}
+.cash-proof-file-label input[type="file"] {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+.cash-proof-upload small {
+  color: #4c6556;
+  font-size: .78rem;
+  font-weight: 750;
+  overflow-wrap: anywhere;
+}
+.cash-proof-upload > .btn {
+  min-height: 46px;
+}
+
+@media (max-width: 560px) {
+  .payment-deadline {
+    grid-template-columns: 1fr;
+  }
+  .payment-deadline strong {
+    grid-row: auto;
+    grid-column: auto;
+    text-align: left;
+  }
+}
+
+/* ========================================================================== */
+/* Revisi akhir: kategori radio, password akun, dan unggahan gambar nyata.    */
+/* ========================================================================== */
+.category-fieldset {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.category-fieldset legend {
+  margin-bottom: 8px;
+  padding: 0;
+  color: #1f3326;
+  font-weight: 800;
+}
+.category-radio-group {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+.category-radio {
+  position: relative;
+  display: block;
+  cursor: pointer;
+}
+.category-radio input[type="radio"] {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+.category-radio span {
+  display: flex;
+  min-height: 50px;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: #ffffff;
+  color: #304437;
+  font-weight: 900;
+  transition: border-color .18s ease, background .18s ease, box-shadow .18s ease;
+}
+.category-radio input[type="radio"]:checked + span {
+  border-color: #168250;
+  background: #eaf8ee;
+  color: #075b36;
+  box-shadow: 0 0 0 3px rgba(10, 107, 63, .10);
+}
+.category-radio input[type="radio"]:focus-visible + span {
+  outline: 3px solid rgba(31, 118, 210, .24);
+  outline-offset: 2px;
+}
+
+.product-image-upload {
+  display: grid;
+  gap: 10px;
+  min-width: 0;
+}
+.product-image-upload > label {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+}
+.product-image-upload > label small {
+  color: var(--muted);
+  font-size: .76rem;
+  font-weight: 750;
+}
+.product-image-preview {
+  display: grid;
+  grid-template-columns: 120px minmax(0, 1fr);
+  gap: 14px;
+  align-items: center;
+  padding: 12px;
+  border: 1px solid #b8d7c1;
+  border-radius: 18px;
+  background: #f4fbf6;
+}
+.product-image-preview img {
+  display: block;
+  width: 120px;
+  height: 92px;
+  object-fit: cover;
+  border-radius: 12px;
+  background: #edf3ee;
+}
+.product-image-preview > div {
+  display: grid;
+  gap: 5px;
+  min-width: 0;
+}
+.product-image-preview strong {
+  overflow: hidden;
+  color: #073e27;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.product-image-preview span {
+  color: #587061;
+  font-size: .82rem;
+  font-weight: 700;
+  line-height: 1.45;
+}
+.auction-product-image {
+  display: grid;
+  width: 100%;
+  height: 190px;
+  margin-bottom: 14px;
+  overflow: hidden;
+  place-items: center;
+  border: 1px solid #d7e5d9;
+  border-radius: 20px;
+  background: #f3f8f3;
+}
+.auction-product-image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.auction-product-image.is-empty {
+  gap: 4px;
+  align-content: center;
+  color: var(--muted);
+}
+.auction-product-image.is-empty span {
+  font-size: 2.6rem;
+}
+.live-product-image {
+  width: 100%;
+  max-height: 360px;
+  margin: 14px 0 18px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: #f5f8f5;
+}
+.live-product-image img {
+  display: block;
+  width: 100%;
+  max-height: 360px;
+  object-fit: contain;
+}
+
+.password-panel {
+  max-width: 760px;
+}
+.password-form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+.password-form label:first-child {
+  grid-column: 1 / -1;
+}
+.password-requirement {
+  grid-column: 1 / -1;
+  padding: 12px 14px;
+  border: 1px solid #d7e5d9;
+  border-radius: 14px;
+  background: #f6faf6;
+  color: #627167;
+  font-size: .84rem;
+  font-weight: 700;
+}
+.password-form .btn {
+  grid-column: 1 / -1;
+  width: max-content;
+}
+
+.cash-proof-panel.needs-upload {
+  border: 2px solid #d9a33a;
+  background: #fffaf0;
+}
+.cash-proof-file-label {
+  display: grid;
+  gap: 8px;
+  padding: 12px;
+  border: 1px dashed #c88918;
+  border-radius: 15px;
+  background: #ffffff;
+}
+.cash-proof-file-label > span {
+  color: #6b4300;
+  font-weight: 900;
+}
+
+@media (max-width: 640px) {
+  .category-radio-group,
+  .password-form,
+  .product-image-preview {
+    grid-template-columns: 1fr;
+  }
+  .product-image-preview img {
+    width: 100%;
+    height: 180px;
+  }
+  .password-form label:first-child,
+  .password-requirement,
+  .password-form .btn {
+    grid-column: 1;
+  }
+  .password-form .btn {
+    width: 100%;
+  }
+}

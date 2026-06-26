@@ -1,0 +1,97 @@
+<!doctype html>
+<!-- Dokumen HTML menggunakan bahasa Indonesia untuk aksesibilitas dan konteks lokal. -->
+<html lang="id">
+<head>
+  <!-- Charset UTF-8 menjaga karakter rupiah dan bahasa Indonesia tampil benar. -->
+  <meta charset="utf-8" />
+  <!-- Viewport responsif agar UI rapi di laptop maupun ponsel. -->
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <!-- Judul halaman browser. -->
+  <title>E-SmartLelang | Admin</title>
+  <!-- Deskripsi halaman untuk konteks SEO dan preview browser. -->
+  <meta name="description" content="Platform lelang hasil pertanian dengan UI terpisah per halaman." />
+  <!-- Stylesheet utama yang dipakai seluruh halaman frontend. -->
+  <link rel="stylesheet" href="./styles.css?v=20260624-r9" />
+</head>
+<!-- Atribut data-page dipakai JavaScript untuk menjalankan fungsi spesifik halaman. -->
+<body data-page="admin" data-required-role="admin" class="auth-pending">
+  <!-- Pembungkus halaman agar lebar konten konsisten. -->
+  <div class="page-shell">
+    
+<!-- Header utama: menyimpan brand, navigasi utama, dan status sesi pengguna tanpa menampilkan role di header. -->
+<header class="topbar">
+  <!-- Brand aplikasi: kembali ke halaman beranda. -->
+  <a class="brand" href="./index.html" aria-label="Beranda E-SmartLelang">
+    <!-- Ikon teks brand agar tampilan tetap ringan tanpa dependensi gambar. -->
+    <span class="brand-mark">ES</span>
+    <!-- Nama dan subjudul brand aplikasi. -->
+    <span class="brand-text"><strong>E-SmartLelang</strong><small>Pasar Lelang Pertanian</small></span>
+  </a>
+  <!-- Navigasi utama dibuat netral agar role tidak ditampilkan di header. -->
+  <nav class="nav-links" aria-label="Navigasi halaman">
+    <a href="./index.html" data-nav="home">Beranda</a>
+    <a href="./lelang.html" data-nav="lelang">Lelang</a>
+    <a id="workspaceLink" href="./login.html" data-nav="workspace">Workspace</a>
+    <a href="./transaksi.html" data-nav="transaksi">Transaksi</a>
+    <a href="./pengiriman.html" data-nav="pengiriman">Pengiriman</a>
+    <a href="./pengaturan.html" data-nav="pengaturan">Pengaturan</a>
+  </nav>
+  <!-- Area aksi sesi hanya menampilkan nama akun, tombol masuk, dan tombol keluar. -->
+  <div class="session-box">
+    <span id="sessionName" class="session-name">Belum login</span>
+    <a id="loginLink" class="btn btn-soft btn-small" href="./login.html">Masuk</a>
+    <button id="logoutBtn" class="btn btn-danger btn-small" type="button" hidden>Keluar</button>
+  </div>
+</header>
+
+    <!-- Konten utama halaman. -->
+    <main>
+      <!-- Header halaman admin: monitoring global dipisah dari role lain. -->
+      <section class="page-hero role-admin">
+        <span class="eyebrow">Ruang Kontrol</span>
+        <h1>Pantau Lelang, Pembayaran, dan Pengiriman</h1>
+        <p>Kelola aktivitas lelang, validasi pembayaran, dan pastikan pengiriman berjalan tertib.</p>
+      </section>
+      <!-- Navigasi kontrol admin: seluruh halaman penjualan dapat dibuka tanpa memberi hak bid. -->
+      <nav class="admin-control-nav" aria-label="Kontrol penjualan admin">
+        <a class="admin-control-link" href="./lelang.html"><span>01</span><strong>Daftar Penjualan</strong><small>Lihat semua lelang dan detail produk</small></a>
+        <a class="admin-control-link" href="./petani.html"><span>02</span><strong>Kelola Penjualan</strong><small>Buka form dan riwayat seluruh lelang</small></a>
+        <a class="admin-control-link" href="./transaksi.html"><span>03</span><strong>Transaksi & Invoice</strong><small>Periksa transaksi dan pembayaran</small></a>
+        <a class="admin-control-link" href="./pengiriman.html"><span>04</span><strong>Pengiriman</strong><small>Kelola status dan nomor resi</small></a>
+      </nav>
+      <!-- Statistik admin yang hanya tampil pada halaman admin. -->
+      <section class="stat-strip"><div><strong id="adminAuctionTotal">0</strong><span>Total Lelang</span></div><div><strong id="adminTransactionTotal">0</strong><span>Total Transaksi</span></div><div><strong id="adminPembayaranTotal">0</strong><span>Total Pembayaran</span></div><div><strong id="adminWaitingTotal">0</strong><span>Menunggu Konfirmasi</span></div></section>
+      <!-- Monitoring lelang seluruh user. -->
+      <section class="section"><div class="section-title"><h2>Monitoring Lelang</h2><p>Kelola status lelang aktif dan pastikan proses berjalan sesuai ketentuan.</p></div><div id="adminAuctionList" class="auction-grid"></div></section>
+      <!-- Monitoring transaksi dan pembayaran dengan ruang yang cukup agar invoice tidak terpotong. -->
+      <section class="admin-finance-grid">
+        <article class="panel admin-transaction-panel">
+          <div class="panel-head"><span class="eyebrow">Transaksi Penjualan</span><h2>Transaksi</h2><p>Ringkasan seluruh transaksi hasil lelang dan status pengirimannya.</p></div>
+          <div id="adminTransactionList" class="data-list admin-transaction-list"></div>
+        </article>
+        <aside class="panel admin-payment-panel" aria-label="Panel pembayaran admin">
+          <div class="panel-head"><span class="eyebrow">Verifikasi Pembayaran</span><h2>Pembayaran & Invoice</h2><p>Periksa pengajuan, konfirmasi pelunasan, lalu cetak invoice yang sudah sah.</p></div>
+          <div id="adminPembayaranList" class="data-list admin-payment-list"></div>
+        </aside>
+      </section>
+      <!-- Monitoring pengiriman seluruh transaksi. -->
+      <section class="section"><div class="section-title"><h2>Pengiriman</h2><p>Perbarui alamat, kurir, nomor resi, estimasi tiba, dan status pengiriman.</p></div><div id="adminShippingList" class="data-list"></div></section>
+      <!-- Monitoring akun pengguna sistem. -->
+      <section class="section"><div class="section-title"><h2>Akun Pengguna</h2><p>Pantau akun yang terdaftar pada sistem.</p></div><div id="adminUserList" class="user-grid"></div></section>
+      <!-- Dialog live: digunakan admin/penjual untuk melihat detail real-time lelang. -->
+      <dialog id="liveDialog" class="live-dialog"><div id="liveDialogContent"></div></dialog>
+    </main>
+    
+<!-- Footer ringan agar setiap halaman memiliki penutup yang konsisten. -->
+<footer class="footer">
+  <span>E-SmartLelang</span>
+  <span>Transparan • Real-Time • Terpercaya</span>
+</footer>
+<!-- Toast container: digunakan JavaScript untuk menampilkan pesan sukses atau error. -->
+<div id="toastWrap" class="toast-wrap" aria-live="polite"></div>
+<!-- File JavaScript global yang menghubungkan UI dengan API backend. -->
+<script src="./app.js?v=20260624-r9"></script>
+
+  </div>
+</body>
+</html>

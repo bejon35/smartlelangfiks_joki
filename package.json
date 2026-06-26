@@ -1,0 +1,17 @@
+{
+  "name": "esmartlelang",
+  "version": "2.0.7",
+  "private": true,
+  "description": "E-SmartLelang FastAPI dengan unggah bukti cash, ganti password semua role, kategori Sayur/Buah, unggah gambar produk terverifikasi, timeout 30 menit, dan satu admin aktif.",
+  "scripts": {
+    "postinstall": "node scripts/setup.js",
+    "dev": "node scripts/run_api.js",
+    "start": "node scripts/run_api.js",
+    "dev:api": "node scripts/run_api.js",
+    "setup:python": "node scripts/setup.js",
+    "dev:lan": "node scripts/run_lan_api.js",
+    "start:lan": "node scripts/run_lan_api.js"
+  },
+  "dependencies": {},
+  "devDependencies": {}
+}
